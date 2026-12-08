@@ -19,13 +19,15 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 28) {
             VStack(spacing: 8) {
-                TychoMark(size: 96)
+                TychoMarkIntro(size: 96)
                     .accessibilityHidden(true)
                     .padding(.bottom, 8)
                 Text("Welcome to Tycho").font(.largeTitle.bold())
+                    .tychoAppear(base: 1.0)
                 Text("A calm place for projects and tasks.")
                     .font(.title3)
                     .foregroundStyle(.secondary)
+                    .tychoAppear(1, base: 1.0)
             }
             .multilineTextAlignment(.center)
             #if os(macOS)
@@ -38,6 +40,7 @@ struct OnboardingView: View {
                 .marksTextEditing()
                 .frame(maxWidth: 320)
                 .accessibilityIdentifier("onboarding.name")
+                .tychoAppear(3, base: 1.0)
             VStack(spacing: 12) {
                 Button("Start Empty") {
                     toast.perform { try EmptySeed.load(into: context, ownerName: name) }
@@ -54,6 +57,7 @@ struct OnboardingView: View {
             .controlSize(.large)
             .frame(maxWidth: 320)
             .buttonSizing(.flexible)
+            .tychoAppear(4, base: 1.0)
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -48,18 +48,21 @@ struct HomeView: View {
             ) {
                 router.open(.projects)
             }
+            .tychoAppear(0)
             StatCard(
                 title: "Open Tasks", symbol: "circle.dashed", value: "\(summary.openTasks)",
                 detail: "\(summary.openAssignedToMe) assigned to you", tone: nil
             ) {
                 router.openTasks(preset: .open)
             }
+            .tychoAppear(1)
             StatCard(
                 title: "Completed", symbol: "checkmark.circle", value: "\(summary.completedThisWeek)",
                 detail: "last 7 days", tone: nil
             ) {
                 router.openTasks(preset: .done)
             }
+            .tychoAppear(2)
             StatCard(
                 title: "Overdue",
                 symbol: "clock.badge.exclamationmark",
@@ -69,6 +72,7 @@ struct HomeView: View {
             ) {
                 router.openTasks(preset: .overdue)
             }
+            .tychoAppear(3)
         }
         .padding(.vertical, 4)
     }
